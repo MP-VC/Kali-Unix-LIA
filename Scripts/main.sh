@@ -15,8 +15,8 @@ do
     echo -e  "====================================${RESET}"
     echo ""
     echo -e "${CYAN}1. Security Auditor"
-    echo "2. Place Holder 1"
-    echo "3. Place Holder 2"
+    echo "2. Metasploit ssh example"
+    echo "3. Metasploit http example"
     echo -e "4. Place Holder 3${RESET}"
     echo -e "${ORANGE}0. Exit${RESET}"
     echo ""
@@ -25,8 +25,8 @@ do
 
     case "$choice" in
         1) sudo bash audit.sh ;;
-        2) echo "Not connected";;
-        3) echo "Not Connected";;
+        2) msfconsole -r ssh_scan.rc;;
+        3) msfconsole -r http_scan.rc;;
         4) echo "Not Connected";;
         0) exit 0 ;;
         *) echo "Invalid option." ;;

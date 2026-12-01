@@ -1,0 +1,7 @@
+use auxiliary/scanner/http/http_version
+set RHOSTS 127.0.0.1
+set RPORT 8080
+set THREADS 1
+show options
+run
+exit
