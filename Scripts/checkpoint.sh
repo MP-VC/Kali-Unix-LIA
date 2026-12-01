@@ -1,4 +1,3 @@
- GNU nano 9.3                                                                                                                                                                                                                                                                                                     autocheckpoint.sh                                                                                                                                                                                                                                                                                                              
 #!/bin/bash
 
 user=$(whoami)
