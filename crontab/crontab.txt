@@ -21,4 +21,4 @@
 # For more information see the manual pages of crontab(5) and cron(8)
 #
 # m h  dom mon dow   command
-30 9 3 * * /usr/bin/apt update && /usr/bin/apt full-upgrade -y
+30 9 3 * * ./update.sh
