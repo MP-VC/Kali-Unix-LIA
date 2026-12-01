@@ -9,16 +9,15 @@ getDate() {
 }
 
 createNewCheckpoint() {
-        local oldVersionPath=/home/$user/oldcheckpoints/$(getDate)
+	local archiveDir="$userPath/oldcheckpoints"
+	local currentCheckpoint="$userPath/checkpoint.tar.gz"
 
-        if [ -d "$userPath/checkpoint"  ]; then
-                if [ ! -d "$userPath/oldcheckpoints" ]; then
-                        mkdir -p $userPath/oldcheckpoints
-                fi
-                cp -al $userPath/checkpoint $oldVersionPath
-        fi
+        if [ -f "$currentCheckpoint" ]; then
+        	mkdir -p "$archiveDir"
+        	mv "$currentCheckpoint" "$archiveDir/checkpoint_$(getDate).tar.gz"
+	fi
 
-        rsync -ah --info=progress2 --delete --exclude=/oldcheckpoints --exclude=/checkpoint "$userPath/" "$userPath/checkpoint"
+	tar -czf "$currentCheckpoint" --exclude="./oldcheckpoints" --exclude="./checkpoint" --exclude="./checkpoint.tar.gz" --exclude="./.cache" --checkpoint=1000 --checkpoint-action=dot -C "$userPath" .
 }
 
 viewOldCheckpoints() {
@@ -48,19 +47,13 @@ clearOldCheckpoint() {
 }
 
 restoreOldCheckpoint() {
-        if [ ! -d "$userPath/oldcheckpoints" ]; then
-                echo "No old checkpoints available."
-                return
-        fi
-
         echo "Available checkpoints:"
-        ls -1 "$userPath/oldcheckpoints"
-
+	viewOldCheckpoints
         read -rp "Enter the checkpoint name to restore: " checkpoint
 
         local selectedPath="$userPath/oldcheckpoints/$checkpoint"
 
-        if [ ! -d "$selectedPath" ]; then
+        if [ ! -f "$selectedPath" ]; then
                 echo "Checkpoint does not exist."
                 return
         fi
@@ -74,8 +67,20 @@ restoreOldCheckpoint() {
                 echo "Restore cancelled."
                 return
         elif [ "$choice" = "y" ]; then
+		local tempArchive="/tmp/restore_temp_$$.tar.gz"
+                local tempExtract="/tmp/restore_extract_$$"
+                cp "$selectedPath" "$tempArchive"
+
                 createNewCheckpoint
-                rsync -aH --delete --exclude='/oldcheckpoints' --exclude='/checkpoint' "$selectedPath/" "$userPath/"
+
+                echo "Restoring from $checkpoint..."
+                mkdir -p "$tempExtract"
+                tar -xzf "$tempArchive" -C "$tempExtract"
+
+                rsync -aH --delete --exclude='/oldcheckpoints' --exclude='/checkpoint.tar.gz' --exclude='/.cache' "$tempExtract/" "$userPath/"
+
+                rm -rf "$tempArchive" "$tempExtract"
+                echo "Restore complete."
         fi
 }
 
