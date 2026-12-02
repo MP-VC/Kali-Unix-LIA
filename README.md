@@ -20,3 +20,23 @@ Kali is recommended for system administrators, those who want to claim bug bount
 - It has built a solid reputation.
 - Since it is based on Debian, it has less bloat and is stable.
 - The preinstalled tools have been verified and will be very unlikely to cause errors.
+
+## Extra information
+Some of the scripts test scripts included will require to enable ports to test
+
+To run script​:           `msfconsole -r ssh_scan.rc`
+
+To enable port 22​:       `sudo systemctl enable ssh`
+
+To start port​ 22:        `sudo systemctl start ssh`
+
+To disable port​ 22:      `sudo systemctl disable ssh`
+
+To stop port 22:         `sudo systemctl stop ssh`
+​
+
+For http port testing:   `python3 -m http.server 8080 --bind 127.0.0.1`
+
+For the crontab auto update, you would need to change the script path to where ever it is saved
+
+e.g : `* * * * * /home/username/scripts/update.sh`
