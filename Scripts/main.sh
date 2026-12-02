@@ -17,7 +17,8 @@ do
     echo -e "${CYAN}1. Security Auditor"
     echo "2. Metasploit ssh example"
     echo "3. Metasploit http example"
-    echo -e "4. Place Holder 3${RESET}"
+    echo "4. nCrack Demo"
+    echo -e "5. John the Ripper Demo ${RESET}"
     echo -e "${ORANGE}0. Exit${RESET}"
     echo ""
 
@@ -27,7 +28,8 @@ do
         1) sudo bash audit.sh ;;
         2) msfconsole -r ssh_scan.rc;;
         3) msfconsole -r http_scan.rc;;
-        4) echo "Not Connected";;
+        4) bash nCrack.sh;;
+	5) bash johnRip.sh;;
         0) exit 0 ;;
         *) echo "Invalid option." ;;
     esac
